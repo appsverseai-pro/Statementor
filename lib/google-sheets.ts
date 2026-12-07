@@ -231,10 +231,11 @@ async function getMentorsFromSupabase(lite = false): Promise<Mentor[] | null> {
     .order('name', { ascending: true })
 
   if (error) {
-    // Table likely doesn't exist yet — fall back to mock data so the site
-    // still renders until the schema is applied.
-    console.error('Supabase mentors fetch failed, falling back to mock:', error.message)
-    return null
+    // Supabase is configured but the query failed (e.g. paused/unreachable).
+    // Return an empty list rather than null so the caller does NOT fall back to
+    // the fake sample mentors — showing real-but-empty beats showing fake people.
+    console.error('Supabase mentors fetch failed:', error.message)
+    return []
   }
 
   return (data as unknown as MentorRow[]).map(rowToMentor)
