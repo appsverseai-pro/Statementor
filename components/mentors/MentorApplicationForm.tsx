@@ -62,6 +62,21 @@ export default function MentorApplicationForm() {
   }
 
   if (submitted) {
+    const resetForm = () => {
+      setName('')
+      setEmail('')
+      setInstrument('')
+      setSchool('')
+      setYearsInAllState('1')
+      setTeachingAreas('')
+      setAchievements('')
+      setAvailableDays([])
+      setAvailableHours('')
+      setWhy('')
+      setError(null)
+      setSubmitted(false)
+    }
+
     return (
       <div className="rounded-2xl border border-gold/30 bg-white p-8 text-center shadow-sm">
         <div className="text-5xl mb-4">🎉</div>
@@ -71,6 +86,13 @@ export default function MentorApplicationForm() {
           rolling basis and will get back to you at <span className="font-semibold">{email}</span>{' '}
           within 48 hours.
         </p>
+        <button
+          type="button"
+          onClick={resetForm}
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-cream hover:bg-navy-light transition-colors"
+        >
+          Submit another application
+        </button>
       </div>
     )
   }
