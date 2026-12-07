@@ -17,7 +17,10 @@ const applicationSchema = z.object({
   why: z.string().min(10).max(2000),
 })
 
-const APPLICATIONS_EMAIL = 'statementorca@gmail.com'
+// Sent via Resend's test sender, which only delivers to the Resend account
+// owner (appsverseai@gmail.com). Keep this as the owner address until a custom
+// domain is verified in Resend, otherwise the email is silently rejected.
+const APPLICATIONS_EMAIL = 'appsverseai@gmail.com'
 
 function escapeHtml(value: string): string {
   return value
